@@ -119,6 +119,18 @@ services:
       start_period: 30s
     restart: always
 
+  flights-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${FLIGHTS_DB_USER}
+      POSTGRES_PASSWORD: ${FLIGHTS_DB_PASSWORD}
+      POSTGRES_DB: ${FLIGHTS_DB_NAME}
+    ports:
+      - "5433:5432"
+    volumes:
+      - flights-db-volume:/var/lib/postgresql/data
+    restart: always
+
   airflow-apiserver:
     <<: *airflow-common
     command: api-server
@@ -335,3 +347,4 @@ services:
 
 volumes:
   postgres-db-volume:
+  flights-db-volume:
