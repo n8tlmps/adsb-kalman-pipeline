@@ -1,0 +1,24 @@
+# Secrets: passwords and API keys
+.env
+
+# Airflow createes these while running
+logs/
+plugins/
+config/
+
+# Python creates these when it runs code
+__pycache__/
+*.pyc
+.venv/
+
+# Exported data: large, and regenerated from the DB
+data/
+*.csv
+
+# MATLAB autosaves and workspace files
+*.asv
+*.mat
+
+# OS junk
+.DS_Store
+Thumbs.db
