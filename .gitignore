@@ -21,4 +21,4 @@ data/
 
 # OS junk
 .DS_Store
-Thumbs.db
+Thumbs.db.venv/
