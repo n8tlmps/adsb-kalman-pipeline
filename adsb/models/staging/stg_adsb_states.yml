@@ -1,0 +1,8 @@
+version: 2
+models:
+  - name: stg_adsb_states
+    columns:
+      - name: icao24
+        tests: [not_null]
+      - name: position_ts
+        tests: [not_null]

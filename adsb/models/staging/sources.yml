@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: raw
+    schema: public
+    tables:
+      - name: flights
+        loaded_at_field: ingested_at
+        freshness:
+          warn_after: {count: 14, period: hour}
+          error_after: {count: 24, period: hour}
