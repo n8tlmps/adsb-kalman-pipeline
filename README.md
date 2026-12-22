@@ -35,16 +35,22 @@ storage isn't really a step, it's more of the home base. every phase reads from 
 Airflow is the scheduler that makes sure data keeps coming in. It decides when to grab the latest plane positions from OpenSky, pulls them in, and drops them into storage.
 
 ## transformation
-IM WORKING ON THIS PART RN
-
-- done: cleaning, splitting into flights, dropping short ones
-- next: marts (flight_segments, data_gaps)
+the raw data gets cleaned, split into flights, and turned into final tables the analyst can use.
 
 ### dbt models
 
-- stg_adsb_states: cleans the raw data (trims IDs, fixes timestamps, labels units)
-- int_flight_segments: splits each plane's data into separate flights wheneve there's a gap over 5 minutes
--int_tracks: drops flights with fewer than 10 positions, since those are too short to be useful
+**staging** (just cleaning, no decisions)
+
+- `stg_adsb_states`: cleans the raw data(trims IDs, fixes timestamps, labels units)
+
+**intermediate** (in-between where i make choices)
+
+- `int_flight_segments`: splits each plane's data into separate flights whenever there's a gap over 5 minutes
+- `int_tracks`: drops flights with fewer than 10 positions, since those are too short to be useful
+
+**marts** (the final tables the analyst actually uses)
+- `flight_segments`: every clean position, grouped by flight, with how long since the last one
+- `data_gaps`: every time a plane went quiet for over 30 seconds mid-flight, with where and for how long. so far: 841 gaps, above 76 seconds on average .
 
 ## serving
 not started yet. tableau will read form the marts so that the analyst never has to touch the messy stuff.
