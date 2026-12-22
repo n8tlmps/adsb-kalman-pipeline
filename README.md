@@ -3,6 +3,8 @@
 
 **Status**: Done! Ingestion, transformation, Tableau dashboard, and the Kalman filter all work.
 
+![Pipeline diagram](pipeline.png)
+
 ## wait... who would actually ask for this
 assume ur an aviation analyst who needs clean, reliable flight tracks over LA and you need to gain insights on
 
