@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: flight_segments
+    columns:
+      - name: segment_id
+        tests: [not_null]
+      - name: lat
+        tests: [not_null]
+      - name: lon
+        tests: [not_null]
+
+  - name: data_gaps
+    columns:
+      - name: segment_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('flight_segments')
+                field: segment_id
+      - name: gap_seconds
+        tests: [not_null]
